@@ -14,6 +14,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
     
+    <link rel="preload" as="image" href="assets/hero-office.webp" type="image/webp" media="(min-width: 768px)">
+    <link rel="preload" as="image" href="assets/hero-mobile.jpg" media="(max-width: 767px)">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -94,11 +96,13 @@
     </header>
 
     <main>
-    <section class="hero" id="hero">
+    <section class="hero" id="hero" aria-label='עו"ד ונוטריון משה נעמן'>
         <div class="container hero-container">
             <div class="hero-visual">
-                <img src="image1.png" alt='עו"ד ונוטריון משה נעמן' class="hero-lawyer">
-                <img src="desk.png" alt='שולחן משרדי' class="hero-desk">
+                <picture>
+                    <source media="(min-width: 768px)" srcset="assets/hero-office-md.webp">
+                    <img src="assets/hero-mobile.jpg" alt='עו"ד ונוטריון משה נעמן במשרדו' class="hero-mobile-photo" width="1856" height="2304">
+                </picture>
             </div>
             
             <div class="hero-text">

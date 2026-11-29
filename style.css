@@ -103,24 +103,12 @@
             padding: 100px 0 0 0;
         }
         
-        .hero::before {
-            content: '';
-            position: absolute; 
-            inset: -20px; 
-            background-image: url('office-bg.jpg'); 
-            background-size: cover;
-            background-position: center;
-            filter: blur(4px); 
-            opacity: 0.85; 
-            z-index: 0;
-        }
-        
+        .hero::before { display: none; }
+
         .hero::after {
             content: '';
             position: absolute; inset: 0;
-            background:
-                linear-gradient(to right, rgba(7, 13, 20, 0.98) 0%, rgba(7, 13, 20, 0.85) 35%, rgba(7, 13, 20, 0.2) 75%, transparent 100%),
-                radial-gradient(circle at 25% 30%, rgba(201,162,75,0.15) 0%, transparent 60%);
+            background: linear-gradient(to bottom, rgba(7,13,20,0) 0, rgba(7,13,20,0) calc(64px + 100vw * 0.78), rgba(7,13,20,0.85) calc(64px + 100vw * 1.05), #070d14 calc(64px + 100vw * 1.22));
             z-index: 1;
             pointer-events: none;
         }
@@ -219,40 +207,20 @@
         .cta-button.secondary:hover { background: var(--navy-2); color: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
 
         .hero-visual {
-            width: 100%; display: flex; justify-content: center; align-items: flex-end;
-            position: relative; z-index: 5;
-            opacity: 0; animation: fadeReveal 1.2s ease 0.4s forwards;
-            min-height: 450px;
-            margin-top: 20px;
+            position: absolute; top: 64px; left: 0; right: 0; z-index: 0;
+            opacity: 0; animation: fadeIn 1.2s ease 0.2s forwards;
         }
-        
-        .hero-lawyer {
-            position: absolute;
-            width: 160%; 
-            max-width: 600px; height: auto; display: block;
-            right: 50%; 
-            transform: translateX(50%);
-            bottom: -100px; 
-            z-index: 3; 
-            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.7)) brightness(0.95) contrast(1.05) sepia(0.1);
-            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
-            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
-        }
-
-        .hero-desk {
-            position: absolute;
-            bottom: 40px; 
-            right: 50%; 
-            transform: translateX(50%);
-            width: 100%; 
-            max-width: 550px; 
-            height: auto;
-            z-index: 2; 
-            pointer-events: none;
-            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.8)) blur(3.5px) brightness(0.85); 
+        .hero { align-items: flex-start; }
+        .hero-container { position: static; padding-top: calc(100vw * 0.98 - 36px); }
+        .hero-text { position: relative; z-index: 2; }
+        .hero-mobile-photo {
+            width: 100%; height: auto; display: block;
+            -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
         }
 
         @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes fadeReveal { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
         /* ===== About ===== */
@@ -739,34 +707,20 @@
             
             .cta-buttons { flex-direction: row; justify-content: flex-start; margin: 0; max-width: none; }
             
-            /* HERO VISUAL DESKTOP FIX */
-            .hero-visual { 
-                flex: 0 0 50%; 
-                max-width: 650px; 
-                align-self: flex-end; 
-                margin: 0; 
-                min-height: 600px; 
-                position: relative; 
-            } 
-            .hero-lawyer { 
-                position: absolute;
-                width: 160%; 
-                max-width: 850px; 
-                right: -8%; 
-                bottom: -180px; 
-                transform: none; 
-                z-index: 3; 
+            /* Hero: single photographic background (lawyer on the left, text on the right) */
+            .hero {
+                background: #070d14 url('assets/hero-office.webp') left 0 top 64px / cover no-repeat;
+                min-height: min(100vh, 1000px);
             }
-            .hero-desk {
-                position: absolute;
-                width: 100%; 
-                max-width: 700px;
-                left: auto; 
-                right: -30%; 
-                transform: none; 
-                bottom: 50px; 
-                z-index: 2; 
+            .hero-visual { display: none; }
+            .hero { align-items: center; }
+            .hero-container { padding-top: 0; }
+            .hero::after {
+                background:
+                    linear-gradient(to left, rgba(7,13,20,0.94) 0%, rgba(7,13,20,0.86) 32%, rgba(7,13,20,0.62) 48%, rgba(7,13,20,0.15) 62%, rgba(7,13,20,0) 70%),
+                    linear-gradient(to top, rgba(7,13,20,0.85) 0%, rgba(7,13,20,0) 22%);
             }
+            .hero-text { flex: 0 1 600px; margin-inline-start: 0; }
 
             /* Other Sections */
             .about-content { flex-direction: row; gap: 60px; text-align: right; align-items: center; }
@@ -788,6 +742,19 @@
 
             .notification { left: auto; right: 24px; max-width: 400px; transform: translateX(400px); }
             .notification.show { transform: translateX(0); }
+        }
+
+        /* Tablet: photo as a wide banner on top, text below */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .hero { background: #070d14; align-items: flex-start; min-height: 0; padding-bottom: 60px; }
+            .hero-visual { display: block; }
+            .hero::after { background: linear-gradient(to bottom, rgba(7,13,20,0) 0, rgba(7,13,20,0) calc(64px + 30vw), rgba(7,13,20,0.85) calc(64px + 48vw), #070d14 calc(64px + 56vw)); }
+            .hero-container { padding-top: calc(47vw - 66px); flex-direction: column; }
+            .hero-text { flex: none; align-items: center; text-align: center; padding-right: 0; padding-bottom: 0; }
+            .hero-badge { margin: 0 auto; }
+            .hero .subtitle { margin: 0 auto 10px; }
+            .hero-features { margin: 20px auto 40px; }
+            .cta-buttons { justify-content: center; }
         }
 
         @media (min-width: 1024px) {
