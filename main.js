@@ -1,5 +1,6 @@
 (function(){
-        emailjs.init("8Wh5LSV3nex318hJ7");
+        // Guard: if the EmailJS CDN is blocked (ad-blockers, network), the rest of the site must still work
+        if (window.emailjs) emailjs.init("8Wh5LSV3nex318hJ7");
       })();
 
       // Cookie Banner Logic
@@ -226,7 +227,7 @@ ${data.message}`;
                   waBtn.rel = 'noopener';
                   waBtn.className = 'whatsapp-followup-btn';
                   waBtn.innerHTML = `
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.27a8.93 8.93 0 0 0 5.36 1.72h.01a8.94 8.94 0 0 0 8.93-8.85 8.86 8.86 0 0 0-2.5-6.28zM12.06 19.8a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.8.96.94-2.73-.18-.28a7.4 7.4 0 1 1 6.1 3.25zm4.1-5.5c-.22-.11-1.31-.65-1.51-.72-.2-.07-.35-.11-.5.11-.15.26-.16-.48.05-1.32-.66-2.18-1.18-3.05-2.67-.23-.4.23-.37.66-1.23.07-.15.04-.27-.03-.38-.07-.11-.62-1.5-.85-2.05-.22-.53-.45-.46-.62-.47-.16-.01-.34-.01-.52-.01-.18 0-.46.07-.71.34-.25.27-.94.92-.94 2.24 0 1.32.96 2.6 1.1 2.78.13.18 1.83 2.8 4.45 3.81 2.1.8 2.52.64 2.97.6.45-.04 1.45-.59 1.66-1.17.2-.57.2-1.06.14-1.17-.06-.1-.21-.16-.43-.27z"/></svg>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                       <span>הטופס נשלח בהצלחה! לחץ כאן לשליחה גם בווטסאפ (אופציונלי)</span>
                   `;
                   whatsappFollowup.innerHTML = '';
@@ -351,3 +352,47 @@ window.addEventListener('load', () => {
     // עצירת ביטחון אחרי 5 שניות כדי לא להעמיס על הדפדפן
     setTimeout(() => clearInterval(fixAllAccessibility), 5000);
 });
+
+/* ===== Motion & visual upgrade ===== */
+(function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nav = document.querySelector('.floating-nav');
+
+    // Header state + scroll progress
+    function onScroll() {
+        const y = window.scrollY;
+        if (nav) nav.classList.toggle('scrolled', y > 40);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Stagger reveal delays inside grids
+    document.querySelectorAll('.services-grid, .why-grid, .process-steps, .stats-grid, .faq-container').forEach(grid => {
+        [...grid.children].forEach((el, i) => el.style.setProperty('--d', (i * 0.09) + 's'));
+    });
+
+    // Reveal-up items + process line
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add(e.target.classList.contains('process-steps') ? 'in-view' : 'visible');
+            if (e.target.classList.contains('stat')) countUp(e.target.querySelector('.stat-num'));
+            io.unobserve(e.target);
+        });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.reveal-up, .process-steps').forEach(el => io.observe(el));
+
+    // Count-up numbers
+    function countUp(el) {
+        if (!el || !el.dataset.count) return;
+        const end = parseInt(el.dataset.count, 10), suffix = el.dataset.suffix || '';
+        if (reduce) { el.textContent = end + suffix; return; }
+        const dur = 1400, t0 = performance.now();
+        (function tick(t) {
+            const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(end * eased) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+    }
+    document.querySelectorAll('.stat-num[data-count]').forEach(el => { if (!reduce) el.textContent = '0' + (el.dataset.suffix || ''); });
+})();
