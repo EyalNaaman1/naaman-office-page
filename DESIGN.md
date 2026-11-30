@@ -10,4 +10,6 @@
 
 **Motion.** Hero entrance once, small lift on card and button hover. Off with reduced motion.
 
+**Images.** Public-domain photos of objects and moments tied to each topic (`assets/img/CREDITS.md`). Never presented as the office, Moshe or clients; the footer says they are illustrations.
+
 **Content.** Follows כללי לשכת עורכי הדין (פרסומת): no mention of fees, no self-praise, comparisons or promises, "תחומי עיסוק" and not "התמחות". General information only, no how-to instructions. A lawyer must keep a copy of each advertisement, with where and when it ran, for three years (§3א).

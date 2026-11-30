@@ -811,3 +811,14 @@ html:has(.cookie-banner.show) { scroll-padding-bottom: 240px; }
 .footer-section p { margin-bottom: 0; }
 html:has(.cookie-banner.show) body { padding-bottom: 240px; }
 @media (min-width: 769px) { html:has(.cookie-banner.show) body { padding-bottom: 100px; } }
+
+/* ===== Illustration photos ===== */
+.service-card { padding-top: 0; }
+.service-photo { display: block; width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-inline: -26px; transition: transform 0.4s ease; }
+.service-card .service-icon { position: relative; z-index: 1; margin-top: -32px; border: 3px solid var(--ivory); }
+.service-card:hover .service-photo { transform: scale(1.03); }
+
+.why-us { background: linear-gradient(rgba(247,244,237,0.9), rgba(247,244,237,0.94)), url('assets/img/columns.webp') center / cover; }
+.process { background: linear-gradient(rgba(15,27,45,0.86), rgba(15,27,45,0.92)), url('assets/img/books.webp') center / cover; }
+.photo-band { display: block; width: 100%; height: clamp(200px, 32vw, 420px); object-fit: cover; }
+.footer-bottom p + p { margin-top: 6px; }
