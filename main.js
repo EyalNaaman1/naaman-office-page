@@ -267,11 +267,19 @@ function moveAccessibilityButtonLeft() {
     const button = document.getElementById('enable-toolbar-trigger') || document.getElementById('enable-floating-btn');
     if (!button) return;
     const box = button.getBoundingClientRect();
-    if (!box.width || Math.abs(box.left - 20) < 2) return;
+    if (!box.width) return;
+    if (Math.abs(box.left - 20) < 2) {
+        button.setAttribute('data-placed', ''); // style.css shows it from now on
+        return;
+    }
     const shifted = parseFloat(button.style.translate) || 0;
     button.style.translate = `${shifted + 20 - box.left}px 0`;
+    requestAnimationFrame(moveAccessibilityButtonLeft);
 }
-// shortcut: polls because the widget loads and repositions on its own; use Enable's own position setting if the account has one
+// move it as soon as the widget adds it, then keep it there
+new MutationObserver(() => requestAnimationFrame(moveAccessibilityButtonLeft))
+    .observe(document.body, { childList: true, subtree: true });
+// shortcut: polls because the widget repositions on its own; use Enable's own position setting if the account has one
 setInterval(moveAccessibilityButtonLeft, 700);
 window.addEventListener('resize', moveAccessibilityButtonLeft);
 

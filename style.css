@@ -822,3 +822,8 @@ html:has(.cookie-banner.show) body { padding-bottom: 240px; }
 .process { background: linear-gradient(rgba(15,27,45,0.86), rgba(15,27,45,0.92)), url('assets/img/books.webp') center / cover; }
 .photo-band { display: block; width: 100%; height: clamp(200px, 32vw, 420px); object-fit: cover; }
 .footer-bottom p + p { margin-top: 6px; }
+
+/* Accessibility button: not shown until main.js has moved it left. It appears after 4s regardless. */
+#enable-toolbar-trigger, #enable-floating-btn { transition: none !important; }
+#enable-toolbar-trigger:not([data-placed]), #enable-floating-btn:not([data-placed]) { clip-path: inset(50%); animation: show-accessibility-button 0s 4s forwards; }
+@keyframes show-accessibility-button { to { clip-path: none; } }
