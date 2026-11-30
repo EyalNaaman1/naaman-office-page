@@ -65,8 +65,9 @@
               }
           });
           navItems.forEach(item => {
-              item.classList.remove('active');
-              if (item.getAttribute('href') === `#${current}`) item.classList.add('active');
+              const here = item.getAttribute('href') === `#${current}`;
+              item.classList.toggle('active', here);
+              if (here) item.setAttribute('aria-current', 'true'); else item.removeAttribute('aria-current');
           });
       }
 
@@ -258,4 +259,26 @@ document.querySelectorAll('.service-dialog').forEach((dialog) => {
     dialog.addEventListener('click', (e) => { if (e.target === dialog || e.target.closest('a')) dialog.close(); });
     // keep Escape here, so it does not also open the accessibility widget
     dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape') e.stopPropagation(); });
+});
+
+// Keep the accessibility button on the left, clear of the call and WhatsApp buttons.
+// Only shifts it sideways; its height stays wherever the widget puts it.
+function moveAccessibilityButtonLeft() {
+    const button = document.getElementById('enable-toolbar-trigger') || document.getElementById('enable-floating-btn');
+    if (!button) return;
+    const box = button.getBoundingClientRect();
+    if (!box.width || Math.abs(box.left - 20) < 2) return;
+    const shifted = parseFloat(button.style.translate) || 0;
+    button.style.translate = `${shifted + 20 - box.left}px 0`;
+}
+// shortcut: polls because the widget loads and repositions on its own; use Enable's own position setting if the account has one
+setInterval(moveAccessibilityButtonLeft, 700);
+window.addEventListener('resize', moveAccessibilityButtonLeft);
+
+// While the cookie banner is open, keep the focused control above it.
+document.addEventListener('focusin', (e) => {
+    const banner = document.getElementById('cookieBanner');
+    if (!banner.classList.contains('show') || banner.contains(e.target)) return;
+    const covered = e.target.getBoundingClientRect().bottom - banner.getBoundingClientRect().top;
+    if (covered > 0) window.scrollBy({ top: covered + 16, behavior: 'instant' });
 });

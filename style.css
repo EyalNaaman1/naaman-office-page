@@ -773,3 +773,41 @@ html:has(.service-dialog[open]) { overflow: hidden; }
     /* line from each step to the next, right to left */
     .process-step:not(:last-child)::after { display: block; top: 74px; left: auto; right: calc(100% + 1px); width: 24px; height: 2px; }
 }
+
+/* ===== One button pair: same shape and height everywhere ===== */
+.cta-button, .submit-button, .read-more, .cookie-btn { border-radius: 999px; min-height: 48px; font-size: 0.95rem; }
+.cta-button, .submit-button { padding-block: 12px; }
+.submit-button { background: var(--gold-gradient); }
+.cookie-btn { min-height: 44px; }
+
+/* ===== One set of page edges, columns start together ===== */
+@media (min-width: 768px) {
+    .nav-inner { padding-inline: 32px; }
+    .about-content, .contact-content { align-items: flex-start; }
+}
+
+/* ===== Keyboard focus always visible ===== */
+.read-more:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 3px; }
+.faq-item summary:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: -5px; border-radius: var(--radius-lg); }
+html:has(.cookie-banner.show) { scroll-padding-bottom: 240px; }
+
+.contact-item .label { color: #C7CDD7; }
+
+/* ===== Phones: the main button is on the first screen ===== */
+@media (max-width: 767px) {
+    .hero-mobile-photo { height: 40svh; object-fit: cover; object-position: 50% 28%; }
+    .hero-container { padding-top: calc(40svh - 48px); }
+    .hero h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+    .hero-text { gap: 0.8rem; }
+    .hero .subtitle { margin-bottom: 0; }
+    .hero-features { order: 1; margin: 18px auto 0; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hero { min-height: 100svh; }
+}
+
+/* ===== Easier tapping, and nothing stuck under the cookie banner ===== */
+.footer-section a, .contact-item a { min-height: 44px; display: inline-flex; align-items: center; }
+.footer-section p { margin-bottom: 0; }
+html:has(.cookie-banner.show) body { padding-bottom: 240px; }
+@media (min-width: 769px) { html:has(.cookie-banner.show) body { padding-bottom: 100px; } }
