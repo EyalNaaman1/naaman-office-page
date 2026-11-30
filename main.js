@@ -201,36 +201,23 @@ ${data.message}`;
               });
       });
 
-      // Back to top button
-      const backToTopBtn = document.getElementById('backToTopBtn');
-      function updateBackToTop() {
+      // Phones show the floating call and WhatsApp buttons only after scrolling
+      function updateScrolled() {
           document.body.classList.toggle('scrolled', window.scrollY > 300);
-          if (window.scrollY > 300) {
-              backToTopBtn.hidden = false;
-              requestAnimationFrame(() => backToTopBtn.classList.add('show'));
-          } else {
-              backToTopBtn.classList.remove('show');
-              backToTopBtn.hidden = true;
-          }
       }
-      backToTopBtn.addEventListener('click', () => {
-          const target = document.getElementById('hero');
-          const offsetTop = target ? target.offsetTop : 0;
-          window.scrollTo({ top: offsetTop, behavior: 'smooth' });
-      });
 
       // Scroll handling
       let ticking = false;
       function requestTick() {
           if (!ticking) {
-              requestAnimationFrame(() => { updateActiveNav(); updateBackToTop(); ticking = false; });
+              requestAnimationFrame(() => { updateActiveNav(); updateScrolled(); ticking = false; });
               ticking = true;
           }
       }
       window.addEventListener('scroll', requestTick, { passive: true });
 
       updateActiveNav();
-      updateBackToTop();
+      updateScrolled();
 
 // Labels for the Enable accessibility widget. Its button position is left to the widget.
 window.addEventListener('load', () => {

@@ -525,15 +525,6 @@
             border-color: var(--gold);
         }
         
-        .quick-contact-btn.back-to-top {
-            background: var(--navy); color: var(--gold);
-            border: 1px solid rgba(201,162,75,0.35);
-            cursor: pointer; opacity: 0; transform: translateY(10px) scale(0.9);
-            transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
-        }
-        .quick-contact-btn.back-to-top.show { opacity: 1; transform: translateY(0) scale(1); }
-        .quick-contact-btn.back-to-top:hover { background: var(--navy-2); }
-        .quick-contact-btn.back-to-top[hidden] { display: none; }
 
         /* ===== Legal Cookie Banner ===== */
         .cookie-banner {
