@@ -231,62 +231,31 @@ ${data.message}`;
       updateActiveNav();
       updateBackToTop();
 
-      window.addEventListener('load', () => {
-        const fixAllAccessibility = setInterval(() => {
-            const heBtn = document.querySelector('[data-enable-lang="he_IL"]');
-            const enBtn = document.querySelector('[data-enable-lang="en_US"]');
-            const modal = document.getElementById('enable-modal');
-            if (heBtn) heBtn.setAttribute('aria-label', 'שנה שפה לעברית');
-            if (enBtn) enBtn.setAttribute('aria-label', 'Change language to English');
-            if (modal) modal.setAttribute('aria-label', 'תפריט נגישות');
-
-            const toolbar = document.getElementById('enable-toolbar-buttons');
-            if (toolbar) {
-                toolbar.setAttribute('aria-labelledby', 'enable-toolbar-trigger');
-                toolbar.removeAttribute('aria-labeledby');
-                toolbar.setAttribute('role', 'menu');
-            }
-
-            if (heBtn && toolbar) clearInterval(fixAllAccessibility);
-        }, 500);
-
-        setTimeout(() => clearInterval(fixAllAccessibility), 5000);
-    });
-
+// Labels for the Enable accessibility widget. Its button position is left to the widget.
 window.addEventListener('load', () => {
-    const fixAllAccessibility = setInterval(() => {
-        // --- 1. תיקוני טקסטים להנגשה ---
-        const heBtn = document.querySelector('[data-enable-lang="he_IL"]');
-        const enBtn = document.querySelector('[data-enable-lang="en_US"]');
-        const modal = document.getElementById('enable-modal');
-        if (heBtn) heBtn.setAttribute('aria-label', 'שנה שפה לעברית');
-        if (enBtn) enBtn.setAttribute('aria-label', 'Change language to English');
-        if (modal) modal.setAttribute('aria-label', 'תפריט נגישות');
-
+    const label = (selector, text) => document.querySelector(selector)?.setAttribute('aria-label', text);
+    const timer = setInterval(() => {
+        label('[data-enable-lang="he_IL"]', 'שנה שפה לעברית');
+        label('[data-enable-lang="en_US"]', 'Change language to English');
+        label('#enable-modal', 'תפריט נגישות');
         const toolbar = document.getElementById('enable-toolbar-buttons');
         if (toolbar) {
             toolbar.setAttribute('aria-labelledby', 'enable-toolbar-trigger');
             toolbar.removeAttribute('aria-labeledby');
             toolbar.setAttribute('role', 'menu');
-        }
-
-        // --- 2. אכיפת מיקום אגרסיבית למובייל ---
-        const trigger = document.getElementById('enable-toolbar-trigger') || document.getElementById('enable-floating-btn');
-        if (trigger && window.innerWidth <= 768) {
-            trigger.style.setProperty('top', 'auto', 'important');
-            trigger.style.setProperty('bottom', '25px', 'important');
-            trigger.style.setProperty('left', '20px', 'important');
-            trigger.style.setProperty('right', 'auto', 'important');
-            // ביטול המרכוז האוטומטי שהתוסף מנסה לעשות
-            trigger.style.setProperty('transform', 'none', 'important'); 
-        }
-
-        // ברגע שמצאנו את הכפתור והחלנו הכל - אפשר לעצור את הלולאה
-        if (heBtn && toolbar && trigger) {
-            clearInterval(fixAllAccessibility);
+            clearInterval(timer);
         }
     }, 500);
+    setTimeout(() => clearInterval(timer), 5000);
+});
 
-    // עצירת ביטחון אחרי 5 שניות כדי לא להעמיס על הדפדפן
-    setTimeout(() => clearInterval(fixAllAccessibility), 5000);
+// Practice-area dialogs
+document.querySelectorAll('[data-dialog]').forEach((button) => {
+    button.addEventListener('click', () => document.getElementById(button.dataset.dialog).showModal());
+});
+document.querySelectorAll('.service-dialog').forEach((dialog) => {
+    // a click on the backdrop or on a link closes the dialog
+    dialog.addEventListener('click', (e) => { if (e.target === dialog || e.target.closest('a')) dialog.close(); });
+    // keep Escape here, so it does not also open the accessibility widget
+    dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape') e.stopPropagation(); });
 });
