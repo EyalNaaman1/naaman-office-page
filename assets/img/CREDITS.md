@@ -12,4 +12,3 @@ Public-domain (CC0 / PDM) photos found through Openverse; no attribution require
 | contact.webp | CC0 | rawpixel | https://www.rawpixel.com/image/432059/free-photo-image-business-desk-cc0 |
 | books.webp | CC0 | stocksnap | https://stocksnap.io/photo/books-bookshop-K4BCIJPVOE |
 | columns.webp | CC0 | stocksnap | https://stocksnap.io/photo/architecture-column-01VGNXPYYL |
-| signing.webp | CC0 | stocksnap | https://stocksnap.io/photo/fountain-pen-CJETOU0HKX |

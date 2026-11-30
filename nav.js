@@ -1,4 +1,4 @@
-// Top menu behaviour shared by all pages.
+// Top menu and accessibility-widget behaviour shared by all pages.
 (function () {
     const menus = document.querySelectorAll('.nav-info');
     // close the "מידע" list when clicking elsewhere or pressing Escape
@@ -32,3 +32,43 @@
     toggle.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 })();
+
+// Labels for the Enable accessibility widget. Its button position is left to the widget.
+window.addEventListener('load', () => {
+    const label = (selector, text) => document.querySelector(selector)?.setAttribute('aria-label', text);
+    const timer = setInterval(() => {
+        label('[data-enable-lang="he_IL"]', 'שנה שפה לעברית');
+        label('[data-enable-lang="en_US"]', 'Change language to English');
+        label('#enable-modal', 'תפריט נגישות');
+        const toolbar = document.getElementById('enable-toolbar-buttons');
+        if (toolbar) {
+            toolbar.setAttribute('aria-labelledby', 'enable-toolbar-trigger');
+            toolbar.removeAttribute('aria-labeledby');
+            toolbar.setAttribute('role', 'menu');
+            clearInterval(timer);
+        }
+    }, 500);
+    setTimeout(() => clearInterval(timer), 5000);
+});
+
+// Keep the accessibility button on the left, clear of the call and WhatsApp buttons.
+// Only shifts it sideways; its height stays wherever the widget puts it.
+function moveAccessibilityButtonLeft() {
+    const button = document.getElementById('enable-toolbar-trigger') || document.getElementById('enable-floating-btn');
+    if (!button) return;
+    const box = button.getBoundingClientRect();
+    if (!box.width) return;
+    if (Math.abs(box.left - 20) < 2) {
+        button.setAttribute('data-placed', ''); // style.css shows it from now on
+        return;
+    }
+    const shifted = parseFloat(button.style.translate) || 0;
+    button.style.translate = `${shifted + 20 - box.left}px 0`;
+    requestAnimationFrame(moveAccessibilityButtonLeft);
+}
+// move it as soon as the widget adds it, then keep it there
+new MutationObserver(() => requestAnimationFrame(moveAccessibilityButtonLeft))
+    .observe(document.body, { childList: true, subtree: true });
+// shortcut: polls because the widget repositions on its own; use Enable's own position setting if the account has one
+setInterval(moveAccessibilityButtonLeft, 700);
+window.addEventListener('resize', moveAccessibilityButtonLeft);

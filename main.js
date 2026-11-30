@@ -1,7 +1,3 @@
-(function(){
-        emailjs.init("8Wh5LSV3nex318hJ7");
-      })();
-
       // Cookie Banner Logic
       document.addEventListener("DOMContentLoaded", function() {
           if (!localStorage.getItem("cookiesAccepted")) {
@@ -16,6 +12,7 @@
           });
 
           document.getElementById("declineCookies").addEventListener("click", function() {
+              localStorage.setItem("cookiesAccepted", "dismissed");
               document.getElementById("cookieBanner").classList.remove("show");
           });
       });
@@ -97,19 +94,29 @@
           if (field.type === 'email') {
               return field.value.trim() !== '' && field.checkValidity();
           }
+          if (field.type === 'tel') {
+              return field.value.replace(/\D/g, '').length >= 9;
+          }
           return field.value.trim() !== '';
+      }
+
+      const formError = document.getElementById('formError');
+      function markField(field, valid) {
+          field.classList.toggle('input-error', !valid);
+          if (valid) field.removeAttribute('aria-invalid'); else field.setAttribute('aria-invalid', 'true');
+          if (!contactForm.querySelector('.input-error')) formError.textContent = '';
       }
 
       requiredFields.forEach(field => {
           field.addEventListener('input', () => {
               if (isFieldValid(field)) {
-                  field.classList.remove('input-error');
+                  markField(field, true);
               }
           });
           if (field.type === 'checkbox') {
               field.addEventListener('change', () => {
                   if (isFieldValid(field)) {
-                      field.classList.remove('input-error');
+                      markField(field, true);
                   }
               });
           }
@@ -121,18 +128,12 @@
           const formData = new FormData(this);
           const data = Object.fromEntries(formData);
 
-          let hasError = false;
-          requiredFields.forEach(field => {
-              if (!isFieldValid(field)) {
-                  field.classList.add('input-error');
-                  hasError = true;
-              } else {
-                  field.classList.remove('input-error');
-              }
-          });
+          requiredFields.forEach(field => markField(field, isFieldValid(field)));
 
-          if (hasError) {
-              showNotification('אנא מלא כראוי את כל השדות המסומנים ואשר את התקנון', 'error');
+          const firstInvalid = contactForm.querySelector('.input-error');
+          if (firstInvalid) {
+              formError.textContent = 'אנא מלאו כראוי את השדות המסומנים (בטלפון לפחות 9 ספרות) ואשרו את התקנון';
+              firstInvalid.focus();
               return;
           }
 
@@ -145,7 +146,7 @@
           whatsappFollowup.innerHTML = '';
 
           if (typeof emailjs === 'undefined') {
-              showNotification('מערכת השליחה בטעינה, אנא נסה שוב בעוד רגע', 'error');
+              showNotification('השליחה מהאתר אינה זמינה כרגע. אפשר להתקשר או לשלוח הודעת וואטסאפ: 054-4679144', 'error');
               button.textContent = originalText;
               button.disabled = false;
               return;
@@ -219,24 +220,6 @@ ${data.message}`;
       updateActiveNav();
       updateScrolled();
 
-// Labels for the Enable accessibility widget. Its button position is left to the widget.
-window.addEventListener('load', () => {
-    const label = (selector, text) => document.querySelector(selector)?.setAttribute('aria-label', text);
-    const timer = setInterval(() => {
-        label('[data-enable-lang="he_IL"]', 'שנה שפה לעברית');
-        label('[data-enable-lang="en_US"]', 'Change language to English');
-        label('#enable-modal', 'תפריט נגישות');
-        const toolbar = document.getElementById('enable-toolbar-buttons');
-        if (toolbar) {
-            toolbar.setAttribute('aria-labelledby', 'enable-toolbar-trigger');
-            toolbar.removeAttribute('aria-labeledby');
-            toolbar.setAttribute('role', 'menu');
-            clearInterval(timer);
-        }
-    }, 500);
-    setTimeout(() => clearInterval(timer), 5000);
-});
-
 // Practice-area dialogs
 document.querySelectorAll('[data-dialog]').forEach((button) => {
     button.addEventListener('click', () => document.getElementById(button.dataset.dialog).showModal());
@@ -247,28 +230,6 @@ document.querySelectorAll('.service-dialog').forEach((dialog) => {
     // keep Escape here, so it does not also open the accessibility widget
     dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape') e.stopPropagation(); });
 });
-
-// Keep the accessibility button on the left, clear of the call and WhatsApp buttons.
-// Only shifts it sideways; its height stays wherever the widget puts it.
-function moveAccessibilityButtonLeft() {
-    const button = document.getElementById('enable-toolbar-trigger') || document.getElementById('enable-floating-btn');
-    if (!button) return;
-    const box = button.getBoundingClientRect();
-    if (!box.width) return;
-    if (Math.abs(box.left - 20) < 2) {
-        button.setAttribute('data-placed', ''); // style.css shows it from now on
-        return;
-    }
-    const shifted = parseFloat(button.style.translate) || 0;
-    button.style.translate = `${shifted + 20 - box.left}px 0`;
-    requestAnimationFrame(moveAccessibilityButtonLeft);
-}
-// move it as soon as the widget adds it, then keep it there
-new MutationObserver(() => requestAnimationFrame(moveAccessibilityButtonLeft))
-    .observe(document.body, { childList: true, subtree: true });
-// shortcut: polls because the widget repositions on its own; use Enable's own position setting if the account has one
-setInterval(moveAccessibilityButtonLeft, 700);
-window.addEventListener('resize', moveAccessibilityButtonLeft);
 
 // While the cookie banner is open, keep the focused control above it.
 document.addEventListener('focusin', (e) => {
