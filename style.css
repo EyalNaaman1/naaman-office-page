@@ -826,3 +826,30 @@ html:has(.cookie-banner.show) body { padding-bottom: 240px; }
 #enable-toolbar-trigger, #enable-floating-btn { transition: none !important; }
 #enable-toolbar-trigger:not([data-placed]), #enable-floating-btn:not([data-placed]) { clip-path: inset(50%); animation: show-accessibility-button 0s 4s forwards; }
 @keyframes show-accessibility-button { to { clip-path: none; } }
+
+/* ===== "מידע" menu button ===== */
+.nav-info { position: relative; }
+.nav-info summary { list-style: none; cursor: pointer; }
+.nav-info summary::-webkit-details-marker { display: none; }
+.nav-info summary::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.nav-info[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.nav-info-list a { display: block; padding: 11px 18px; color: #E8E3D8; text-decoration: none; font-weight: 600; font-size: 0.92rem; white-space: nowrap; }
+.nav-info-list a:hover, .nav-info-list a[aria-current] { color: var(--gold); background: rgba(255,255,255,0.06); }
+.nav-links .nav-info-list { position: absolute; top: calc(100% + 10px); left: 0; min-width: 200px; padding: 8px 0; background: var(--navy); border: 1px solid rgba(201,162,75,0.3); border-radius: var(--radius-md); box-shadow: var(--shadow-large); }
+.mobile-nav .nav-info-list { padding-inline-start: 24px; }
+
+/* ===== Information pages ===== */
+.info-page { background: var(--ivory); }
+.info-title { background: var(--navy-gradient); color: var(--white); text-align: center; padding: 128px 20px 52px; }
+.info-title h1 { font: 700 clamp(2rem, 5vw, 2.6rem)/1.3 'Frank Ruhl Libre', serif; color: var(--gold); }
+.info-title p { max-width: 620px; margin: 14px auto 0; color: #C7CDD7; }
+.info-content { max-width: 800px; margin: 0 auto; padding: 44px 20px 72px; }
+.info-block { background: var(--white); border: 1px solid var(--border-tan); border-top: 4px solid var(--gold); border-radius: var(--radius-lg); padding: 28px 28px 20px; margin-bottom: 20px; box-shadow: var(--shadow-soft); }
+.info-block h2 { font: 700 1.25rem 'Frank Ruhl Libre', serif; margin-bottom: 12px; }
+.info-block p, .info-block ul { color: var(--text-medium); line-height: 1.85; margin-bottom: 10px; overflow-wrap: anywhere; }
+.info-block ul { padding-inline-start: 22px; }
+.info-block li::marker { color: var(--gold-dark); }
+.info-contacts { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.info-contacts a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--border-tan); border-radius: 999px; background: var(--ivory); color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
+.info-updated { text-align: center; color: var(--text-medium); font-size: 0.9rem; margin-bottom: 16px; }
+.info-back { text-align: center; margin-top: 28px; }

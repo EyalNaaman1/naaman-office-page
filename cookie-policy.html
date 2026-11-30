@@ -4,41 +4,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>מדיניות עוגיות | עו"ד משה נעמן</title>
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700&display=swap" rel="stylesheet">
-    <style>
-        body { margin: 0; font-family: 'Assistant', sans-serif; background: #F7F4ED; color: #1C2733; line-height: 1.6; }
-        header { background: #0F1B2D; padding: 20px; text-align: center; border-bottom: 2px solid #C9A24B; }
-        header a { color: #fff; text-decoration: none; font-family: 'Frank Ruhl Libre', serif; font-size: 1.5rem; font-weight: bold; }
-        header a span { color: #C9A24B; }
-        .content { max-width: 800px; margin: 50px auto; padding: 0 20px; }
-        h1 { font-family: 'Frank Ruhl Libre', serif; color: #0F1B2D; text-align: center; margin-bottom: 40px; }
-        h2 { color: #9E7A33; margin-top: 30px; }
-        p, ul { margin-bottom: 15px; }
-        .back-btn { display: inline-block; margin-bottom: 20px; color: #0F1B2D; text-decoration: underline; }
-    </style>
+    
+    <meta name="theme-color" content="#0F1B2D">
+    <link rel="icon" href="image2.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header>
-        <a href="index.html">עו"ד <span>משה נעמן</span></a>
+<body class="info-page">
+    <a class="skip-link" href="#main">דילוג לתוכן</a>
+    <header class="floating-nav">
+        <div class="nav-inner">
+            <a href="index.html#hero" class="nav-logo" aria-label='עו"ד משה נעמן - חזרה לדף הבית'>עו"ד <span>משה נעמן</span></a>
+            <nav class="nav-links" aria-label="ניווט ראשי">
+                <a href="index.html#hero" class="floating-nav-item" aria-label="עבור לדף הבית">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
+                    <span>דף בית</span>
+                </a>
+                <a href="index.html#services" class="floating-nav-item" aria-label="עבור לתחומי עיסוק">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v6"/><path d="M3 11h18l-1.5 9a2 2 0 0 1-2 1.5H6.5A2 2 0 0 1 4.5 20z"/></svg>
+                    </span>
+                    <span>תחומי עיסוק</span>
+                </a>
+                <a href="index.html#about" class="floating-nav-item" aria-label="עבור לאודות המשרד">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </span>
+                    <span>אודות</span>
+                </a>
+                <a href="index.html#faq" class="floating-nav-item" aria-label="עבור לשאלות נפוצות">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+                    </span>
+                    <span>שאלות נפוצות</span>
+                </a>
+                <a href="index.html#contact" class="floating-nav-item" aria-label="עבור ליצירת קשר">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </span>
+                    <span>צור קשר</span>
+                </a>
+                <details class="nav-info">
+                    <summary class="floating-nav-item"><span class="nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span>מידע</span></summary>
+                    <div class="nav-info-list">
+                        <a href="accessibility.html">הצהרת נגישות</a>
+                        <a href="privacy-policy.html">מדיניות פרטיות</a>
+                        <a href="terms-of-use.html">תקנון ותנאי שימוש</a>
+                        <a href="cookie-policy.html" aria-current="page">מדיניות עוגיות</a>
+                    </div>
+                </details>
+            </nav>
+            <a class="nav-phone" href="tel:0544679144" aria-label="התקשר למספר 054-4679144"><bdi dir="ltr">054-4679144</bdi></a>
+            <button class="nav-toggle" id="navToggle" aria-label="פתח תפריט ניווט" aria-expanded="false" aria-controls="mobileNav">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+        <nav class="mobile-nav" id="mobileNav" aria-label="ניווט נייד">
+                <a href="index.html#hero" class="floating-nav-item" aria-label="עבור לדף הבית">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                <span>דף בית</span>
+            </a>
+                <a href="index.html#services" class="floating-nav-item" aria-label="עבור לתחומי עיסוק">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v6"/><path d="M3 11h18l-1.5 9a2 2 0 0 1-2 1.5H6.5A2 2 0 0 1 4.5 20z"/></svg></span>
+                <span>תחומי עיסוק</span>
+            </a>
+                <a href="index.html#about" class="floating-nav-item" aria-label="עבור לאודות המשרד">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <span>אודות</span>
+            </a>
+                <a href="index.html#faq" class="floating-nav-item" aria-label="עבור לשאלות נפוצות">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg></span>
+                <span>שאלות נפוצות</span>
+            </a>
+                <a href="index.html#contact" class="floating-nav-item" aria-label="עבור ליצירת קשר">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span>צור קשר</span>
+            </a>
+                <details class="nav-info">
+                    <summary class="floating-nav-item"><span class="nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span>מידע</span></summary>
+                    <div class="nav-info-list">
+                        <a href="accessibility.html">הצהרת נגישות</a>
+                        <a href="privacy-policy.html">מדיניות פרטיות</a>
+                        <a href="terms-of-use.html">תקנון ותנאי שימוש</a>
+                        <a href="cookie-policy.html" aria-current="page">מדיניות עוגיות</a>
+                    </div>
+                </details>
+            </nav>
     </header>
-    <div class="content">
-        <a href="index.html" class="back-btn">&rarr; חזרה לדף הבית</a>
-        <h1>מדיניות עוגיות (Cookies)</h1>
-        
-        <h2>1. מהן עוגיות?</h2>
-        <p>קובצי עוגיות (Cookies) הם קובצי טקסט קטנים הנשמרים על גבי המחשב או המכשיר הנייד שלך בעת ביקור באתר. הם משמשים כדי לגרום לאתר לעבוד בצורה חלקה ויעילה יותר, ולספק מידע למפעילי האתר.</p>
 
-        <h2>2. אילו עוגיות אנו אוספים?</h2>
-        <ul>
+    <main id="main">
+        <div class="info-title">
+            <h1>מדיניות עוגיות (Cookies)</h1>
+        </div>
+        <div class="info-content">
+            <section class="info-block">
+                <h2>1. מהן עוגיות?</h2>
+                <p>קובצי עוגיות (Cookies) הם קובצי טקסט קטנים הנשמרים על גבי המחשב או המכשיר הנייד שלך בעת ביקור באתר. הם משמשים כדי לגרום לאתר לעבוד בצורה חלקה ויעילה יותר, ולספק מידע למפעילי האתר.</p>
+            </section>
+            <section class="info-block">
+                <h2>2. אילו עוגיות אנו אוספים?</h2>
+                <ul>
             <li><strong>עוגיות פונקציונליות:</strong> נחוצות לפעולה התקינה של האתר, כמו שמירת בחירתך ב"באנר העוגיות" (כדי שלא יקפוץ שוב בביקור הבא שלך) והפעלת כפתורי הנגישות.</li>
             <li><strong>עוגיות של צדדים שלישיים:</strong> האתר משתמש בשירותים חיצוניים שעשויים לשתול עוגיות בדפדפן שלך. למשל, מפת Google Maps המוטמעת באתר עשויה לשמור עוגיות הקשורות למיקום והעדפות תצוגה.</li>
         </ul>
+            </section>
+            <section class="info-block">
+                <h2>3. שליטה ובקרה על עוגיות</h2>
+                <p>תוכל לשלוט ולנהל את קובצי העוגיות דרך הגדרות הדפדפן שלך. רוב הדפדפנים מאפשרים לחסום עוגיות או למחוק עוגיות קיימות. יש לקחת בחשבון שחסימה של עוגיות מסוימות עשויה לפגוע בחוויית השימוש באתר ובתפקודיות של רכיבים מסוימים.</p>
+            </section>
+            <section class="info-block">
+                <h2>4. הסכמה</h2>
+                <p>המשך גלישתך באתר והקלקה על "אני מאשר/ת" בבאנר ההסכמה, מהווה את אישורך לשימוש בקובצי עוגיות כמפורט במדיניות זו.</p>
+            </section>
+            <p class="info-back"><a href="index.html" class="read-more">חזרה לדף הבית</a></p>
+        </div>
+    </main>
 
-        <h2>3. שליטה ובקרה על עוגיות</h2>
-        <p>תוכל לשלוט ולנהל את קובצי העוגיות דרך הגדרות הדפדפן שלך. רוב הדפדפנים מאפשרים לחסום עוגיות או למחוק עוגיות קיימות. יש לקחת בחשבון שחסימה של עוגיות מסוימות עשויה לפגוע בחוויית השימוש באתר ובתפקודיות של רכיבים מסוימים.</p>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>עו"ד משה נעמן</h3>
+                    <p>עורך דין ונוטריון, נווה שאנן, חיפה.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>תחומי עיסוק</h3>
+                    <p><a href="index.html#notary">שירותי נוטריון</a></p>
+                    <p><a href="index.html#real-estate">דיני מקרקעין</a></p>
+                    <p><a href="index.html#wills">צוואות וירושות</a></p>
+                    <p><a href="index.html#poa">ייפוי כוח מתמשך</a></p>
+                    <p><a href="index.html#criminal">דין פלילי</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>מידע</h3>
+                    <p><a href="accessibility.html">הצהרת נגישות</a></p>
+                    <p><a href="privacy-policy.html">מדיניות פרטיות</a></p>
+                    <p><a href="terms-of-use.html">תקנון ותנאי שימוש</a></p>
+                    <p><a href="cookie-policy.html">מדיניות עוגיות</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>התמונות באתר להמחשה בלבד.</p>
+                <p>© 2026 עו"ד ונוטריון משה נעמן - כל הזכויות שמורות</p>
+            </div>
+        </div>
+    </footer>
 
-        <h2>4. הסכמה</h2>
-        <p>המשך גלישתך באתר והקלקה על "אני מאשר/ת" בבאנר ההסכמה, מהווה את אישורך לשימוש בקובצי עוגיות כמפורט במדיניות זו.</p>
-    </div>
+    <script src="nav.js"></script>
 </body>
 </html>
