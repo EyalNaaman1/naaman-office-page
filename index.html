@@ -32,11 +32,42 @@
         <div class="nav-inner">
             <a href="#hero" class="nav-logo" aria-label='עו"ד משה נעמן - חזרה לדף הבית'>עו"ד <span>משה נעמן</span></a>
             <nav class="nav-links" aria-label="ניווט ראשי">
-                <a href="#services" class="floating-nav-item">תחומי עיסוק</a>
-                <a href="#about" class="floating-nav-item">אודות</a>
-                <a href="#faq" class="floating-nav-item">שאלות נפוצות</a>
-                <a href="accessibility.html" class="floating-nav-item">נגישות</a>
-                <a href="#contact" class="floating-nav-item">צור קשר</a>
+                <a href="#hero" class="floating-nav-item" aria-label="עבור לדף הבית">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
+                    <span>דף בית</span>
+                </a>
+                <a href="#services" class="floating-nav-item" aria-label="עבור לתחומי עיסוק">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v6"/><path d="M3 11h18l-1.5 9a2 2 0 0 1-2 1.5H6.5A2 2 0 0 1 4.5 20z"/></svg>
+                    </span>
+                    <span>תחומי עיסוק</span>
+                </a>
+                <a href="#about" class="floating-nav-item" aria-label="עבור לאודות המשרד">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </span>
+                    <span>אודות</span>
+                </a>
+                <a href="#faq" class="floating-nav-item" aria-label="עבור לשאלות נפוצות">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+                    </span>
+                    <span>שאלות נפוצות</span>
+                </a>
+                <a href="accessibility.html" class="floating-nav-item" aria-label="עבור להצהרת נגישות">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M19 8 13 6.5V5a1 1 0 0 0-2 0v1.5L5 8"/><path d="m9 9 3 1 3-1"/><path d="m9 9-1 11"/><path d="m15 9 1 11"/></svg>
+                    </span>
+                    <span>נגישות</span>
+                </a>
+                <a href="#contact" class="floating-nav-item" aria-label="עבור ליצירת קשר">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </span>
+                    <span>צור קשר</span>
+                </a>
             </nav>
             <a class="nav-phone" href="tel:0544679144" aria-label="התקשר למספר 054-4679144"><bdi dir="ltr">054-4679144</bdi></a>
             <button class="nav-toggle" id="navToggle" aria-label="פתח תפריט ניווט" aria-expanded="false" aria-controls="mobileNav">
@@ -44,12 +75,31 @@
             </button>
         </div>
         <nav class="mobile-nav" id="mobileNav" aria-label="ניווט נייד">
-                <a href="#services" class="floating-nav-item">תחומי עיסוק</a>
-                <a href="#about" class="floating-nav-item">אודות</a>
-                <a href="#faq" class="floating-nav-item">שאלות נפוצות</a>
-                <a href="accessibility.html" class="floating-nav-item">נגישות</a>
-                <a href="#contact" class="floating-nav-item">צור קשר</a>
-        </nav>
+                <a href="#hero" class="floating-nav-item" aria-label="עבור לדף הבית">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                <span>דף בית</span>
+            </a>
+                <a href="#services" class="floating-nav-item" aria-label="עבור לתחומי עיסוק">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v6"/><path d="M3 11h18l-1.5 9a2 2 0 0 1-2 1.5H6.5A2 2 0 0 1 4.5 20z"/></svg></span>
+                <span>תחומי עיסוק</span>
+            </a>
+                <a href="#about" class="floating-nav-item" aria-label="עבור לאודות המשרד">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <span>אודות</span>
+            </a>
+                <a href="#faq" class="floating-nav-item" aria-label="עבור לשאלות נפוצות">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg></span>
+                <span>שאלות נפוצות</span>
+            </a>
+                <a href="accessibility.html" class="floating-nav-item" aria-label="עבור להצהרת נגישות">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M19 8 13 6.5V5a1 1 0 0 0-2 0v1.5L5 8"/><path d="m9 9 3 1 3-1"/><path d="m9 9-1 11"/><path d="m15 9 1 11"/></svg></span>
+                <span>הצהרת נגישות</span>
+            </a>
+                <a href="#contact" class="floating-nav-item" aria-label="עבור ליצירת קשר">
+                <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span>צור קשר</span>
+            </a>
+            </nav>
     </header>
 
     <main id="main">
@@ -62,9 +112,27 @@
                 </picture>
             </div>
             <div class="hero-text">
+                <div class="hero-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> נווה שאנן, חיפה</div>
                 <h1>עורך דין ונוטריון <span class="highlight">משה נעמן</span></h1>
-                <p class="subtitle">משרד בנווה שאנן, חיפה. מעל 20 שנות ניסיון במערכת המשפט הישראלית.</p>
-                <p class="hero-areas">נוטריון · מקרקעין · צוואות וירושות · ייפוי כוח מתמשך · דין פלילי</p>
+                <p class="subtitle">משרד עורכי דין ונוטריון. מעל 20 שנות ניסיון במערכת המשפט הישראלית.</p>
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span>מעל 20<br>שנות ניסיון</span>
+                    </div>
+                    <div class="hero-feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16h2a2 2 0 0 0 2-2v-3.5a1.5 1.5 0 0 0-2.6-1.03L12 14"/><path d="M8 16H6a2 2 0 0 1-2-2v-3.5a1.5 1.5 0 0 1 2.6-1.03L12 14"/><path d="M12 2v4"/><path d="M12 14V8"/><path d="M5 21h14"/></svg>
+                        <span>נוטריון<br>מוסמך</span>
+                    </div>
+                    <div class="hero-feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span>ליווי<br>אישי</span>
+                    </div>
+                    <div class="hero-feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg>
+                        <span>ייפוי כוח<br>מתמשך</span>
+                    </div>
+                </div>
                 <div class="cta-buttons">
                     <a href="https://wa.me/972544679144" class="cta-button primary" target="_blank" rel="noopener" aria-label="שלחו הודעה בוואטסאפ, נפתח בחלון חדש">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.27a8.93 8.93 0 0 0 5.36 1.72h.01a8.94 8.94 0 0 0 8.93-8.85 8.86 8.86 0 0 0-2.5-6.28zM12.06 19.8a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.8.96.94-2.73-.18-.28a7.4 7.4 0 1 1 6.1 3.25zm4.1-5.5c-.22-.11-1.31-.65-1.51-.72-.2-.07-.35-.11-.5.11-.15.26-.16-.48.05-1.32-.66-2.18-1.18-3.05-2.67-.23-.4.23-.37.66-1.23.07-.15.04-.27-.03-.38-.07-.11-.62-1.5-.85-2.05-.22-.53-.45-.46-.62-.47-.16-.01-.34-.01-.52-.01-.18 0-.46.07-.71.34-.25.27-.94.92-.94 2.24 0 1.32.96 2.6 1.1 2.78.13.18 1.83 2.8 4.45 3.81 2.1.8 2.52.64 2.97.6.45-.04 1.45-.59 1.66-1.17.2-.57.2-1.06.14-1.17-.06-.1-.21-.16-.43-.27z"/></svg>
@@ -79,12 +147,14 @@
         </div>
     </section>
 
-    <section id="services" class="section">
+    <section id="services" class="services">
         <div class="container">
-            <h2>תחומי עיסוק</h2>
-            <p class="section-lead">חמישה תחומים שבהם המשרד מטפל. המידע כאן כללי ואינו תחליף לייעוץ משפטי.</p>
+            <h2>תחומי <span class="highlight">עיסוק</span></h2>
+            <p class="section-subtitle">חמישה תחומים שבהם המשרד מטפל. המידע כאן כללי ואינו תחליף לייעוץ משפטי.</p>
 
-            <article class="service" id="notary">
+            <div class="services-grid">
+            <article class="service-card" id="notary">
+                <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16h2a2 2 0 0 0 2-2v-3.5a1.5 1.5 0 0 0-2.6-1.03L12 14"/><path d="M8 16H6a2 2 0 0 1-2-2v-3.5a1.5 1.5 0 0 1 2.6-1.03L12 14"/><path d="M12 2v4"/><path d="M12 14V8"/><path d="M5 21h14"/></svg></div>
                 <h3>שירותי נוטריון</h3>
                 <div class="service-body">
                     <p>נוטריון הוא משפטן שהוסמך לפי חוק הנוטריונים לאמת ולאשר מסמכים. אישור נוטריוני נדרש לעיתים קרובות מול רשויות, בנקים, מוסדות לימוד וגורמים מחוץ לישראל.</p>
@@ -107,7 +177,8 @@
                 </div>
             </article>
 
-            <article class="service" id="real-estate">
+            <article class="service-card" id="real-estate">
+                <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
                 <h3>דיני מקרקעין</h3>
                 <div class="service-body">
                     <p>עסקה בדירה או בנכס אחר היא לרוב מהעסקאות המשמעותיות בחיי אדם. המשרד מלווה קונים, מוכרים, משכירים ושוכרים בבדיקות, בניסוח ההסכמים ובהשלמת הרישום.</p>
@@ -128,7 +199,8 @@
                 </div>
             </article>
 
-            <article class="service" id="wills">
+            <article class="service-card" id="wills">
+                <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
                 <h3>צוואות וירושות</h3>
                 <div class="service-body">
                     <p>צוואה מאפשרת לאדם לקבוע כיצד יחולק רכושו לאחר מותו. בהיעדר צוואה, הרכוש מחולק לפי הוראות חוק הירושה.</p>
@@ -148,7 +220,8 @@
                 </div>
             </article>
 
-            <article class="service" id="poa">
+            <article class="service-card" id="poa">
+                <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
                 <h3>ייפוי כוח מתמשך</h3>
                 <div class="service-body">
                     <p>ייפוי כוח מתמשך מאפשר לאדם לקבוע מראש מי יקבל החלטות בעניינו אם לא יוכל עוד להבין בדבר. עו"ד נעמן מוסמך לערוך ייפוי כוח מתמשך ומסמך הבעת רצון.</p>
@@ -168,7 +241,8 @@
                 </div>
             </article>
 
-            <article class="service" id="criminal">
+            <article class="service-card" id="criminal">
+                <div class="service-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg></div>
                 <h3>דין פלילי</h3>
                 <div class="service-body">
                     <p>חקירה, מעצר או כתב אישום עלולים להשפיע על חירותו של אדם, על עבודתו ועל משפחתו. המשרד מייצג חשודים ונאשמים בשלבים השונים של ההליך הפלילי.</p>
@@ -188,101 +262,147 @@
                     </details>
                 </div>
             </article>
+            </div>
         </div>
     </section>
 
-    <section id="about" class="section section-tint">
-        <div class="container about-content">
-            <div class="about-text">
-                <h2>אודות המשרד</h2>
-                <p>עו"ד ונוטריון משה נעמן פועל במערכת המשפט הישראלית למעלה מ-20 שנה. המשרד ממוקם ברח' התיכון 7א' בנווה שאנן, חיפה.</p>
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <span class="eyebrow">אודות המשרד</span>
+                    <h2>עו"ד ונוטריון <span class="highlight">משה נעמן</span></h2>
+                    <p>עו"ד ונוטריון משה נעמן פועל במערכת המשפט הישראלית למעלה מ-20 שנה. המשרד ממוקם ברח' התיכון 7א' בנווה שאנן, חיפה.</p>
                 <p>עו"ד נעמן מוסמך כעורך דין וכנוטריון, ומוסמך גם לערוך ייפוי כוח מתמשך ומסמך הבעת רצון.</p>
                 <p>העיסוק של המשרד משלב בין עולם המסמכים והעסקאות (נוטריון, מקרקעין, צוואות) לבין ייצוג בהליכים פליליים. כל תיק מלווה באופן אישי, מהפגישה הראשונה ועד לסיום הטיפול.</p>
+
+                    <div class="credentials">
+                        <div class="credential-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            עורך דין מוסמך
+                        </div>
+                        <div class="credential-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16h2a2 2 0 0 0 2-2v-3.5a1.5 1.5 0 0 0-2.6-1.03L12 14"/><path d="M8 16H6a2 2 0 0 1-2-2v-3.5a1.5 1.5 0 0 1 2.6-1.03L12 14"/><path d="M12 2v4"/><path d="M12 14V8"/><path d="M5 21h14"/></svg>
+                            נוטריון מוסמך
+                        </div>
+                        <div class="credential-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M3 16v5h5"/><path d="M21 16v5h-5"/><circle cx="12" cy="12" r="3"/></svg>
+                            20+ שנות ניסיון
+                        </div>
+                        <div class="credential-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            ייפוי כוח מתמשך
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <blockquote class="pull-quote">
+                        <svg class="quote-mark" width="34" height="26" viewBox="0 0 34 26" fill="currentColor" aria-hidden="true"><path d="M0 26V15.6C0 6.9 5.4 1.3 14 0l1.7 4.3C10.8 5.6 8 8.8 8 13h6v13H0Zm18 0V15.6c0-8.7 5.4-14.3 14-15.6l1.7 4.3C28.8 5.6 26 8.8 26 13h6v13H18Z"/></svg>
+                        <p>כל תיק מתחיל ומסתיים באדם שעומד מולי. המטרה שלי היא לא רק לספק ייצוג משפטי מקצועי, אלא להעניק ללקוחותיי שקט נפשי לאורך כל הדרך.</p>
+                        <footer>
+                            <div>
+                                <strong>עו"ד משה נעמן</strong>
+                                <span>עורך דין ונוטריון</span>
+                            </div>
+                            <img src="image2.jpg" alt='לוגו משרד' loading="lazy" width="64" height="64">
+                        </footer>
+                    </blockquote>
+                </div>
             </div>
-            <blockquote class="pull-quote">
-                <p>כל תיק מתחיל ומסתיים באדם שעומד מולי. המטרה שלי היא לא רק לספק ייצוג משפטי מקצועי, אלא להעניק ללקוחותיי שקט נפשי לאורך כל הדרך.</p>
-                <footer>
-                    <img src="image2.jpg" alt='לוגו המשרד' loading="lazy" width="64" height="64">
-                    <div><strong>עו"ד משה נעמן</strong><span>עורך דין ונוטריון</span></div>
-                </footer>
-            </blockquote>
         </div>
     </section>
 
-    <section id="approach" class="section">
+    <section id="approach" class="process">
         <div class="container">
-            <h2>דרך העבודה במשרד</h2>
-            <ol class="steps">
-                <li><h3>שיחה ראשונה</h3><p>הפנייה מגיעה בטלפון, בוואטסאפ או בטופס שבאתר, ונקבע מועד לשיחה או לפגישה.</p></li>
-                <li><h3>הכרת העניין</h3><p>בפגישה נבחנות העובדות והמסמכים, ומובהרות המטרות והאפשרויות המשפטיות.</p></li>
-                <li><h3>תוכנית פעולה</h3><p>מוסברים השלבים הצפויים והסיכונים, כדי שההחלטה תתקבל מתוך הבנה.</p></li>
-                <li><h3>ליווי אישי</h3><p>עו"ד נעמן מטפל בעניין בעצמו ומעדכן בהתקדמות עד לסיום הטיפול.</p></li>
+            <h2>דרך <span class="highlight">העבודה במשרד</span></h2>
+            <p class="section-subtitle">מהפנייה הראשונה ועד לסיום הטיפול</p>
+            <ol class="process-steps">
+                <li class="process-step">
+                    <div class="process-step-number" aria-hidden="true">1</div>
+                    <h3>שיחה ראשונה</h3>
+                    <p>הפנייה מגיעה בטלפון, בוואטסאפ או בטופס שבאתר, ונקבע מועד לשיחה או לפגישה.</p>
+                </li>
+                <li class="process-step">
+                    <div class="process-step-number" aria-hidden="true">2</div>
+                    <h3>הכרת העניין</h3>
+                    <p>בפגישה נבחנות העובדות והמסמכים, ומובהרות המטרות והאפשרויות המשפטיות.</p>
+                </li>
+                <li class="process-step">
+                    <div class="process-step-number" aria-hidden="true">3</div>
+                    <h3>תוכנית פעולה</h3>
+                    <p>מוסברים השלבים הצפויים והסיכונים, כדי שההחלטה תתקבל מתוך הבנה.</p>
+                </li>
+                <li class="process-step">
+                    <div class="process-step-number" aria-hidden="true">4</div>
+                    <h3>ליווי אישי</h3>
+                    <p>עו"ד נעמן מטפל בעניין בעצמו ומעדכן בהתקדמות עד לסיום הטיפול.</p>
+                </li>
             </ol>
         </div>
     </section>
 
-    <section class="section section-tint" id="faq">
+    <section class="faq" id="faq">
         <div class="container narrow">
-            <h2>שאלות נפוצות</h2>
-            <p class="section-lead">תשובות כלליות בלבד. כל מקרה נבחן לפי נסיבותיו.</p>
+            <h2>שאלות <span class="highlight">נפוצות</span></h2>
+            <p class="section-subtitle">תשובות כלליות בלבד. כל מקרה נבחן לפי נסיבותיו.</p>
 
             <h3>נוטריון</h3>
             <details class="faq-item">
-                <summary>מה ההבדל בין אימות חתימה אצל עורך דין לאימות נוטריוני?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">מה ההבדל בין אימות חתימה אצל עורך דין לאימות נוטריוני?</span></summary>
                 <p>אימות נוטריוני נעשה בידי מי שהוסמך כנוטריון, והוא נדרש במקרים שבהם הדין או הגורם המקבל את המסמך דורשים זאת, למשל במסמכים המיועדים לחוץ לארץ.</p>
             </details>
             <details class="faq-item">
-                <summary>אילו מסמכים נוטריון יכול לאשר?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">אילו מסמכים נוטריון יכול לאשר?</span></summary>
                 <p>בין היתר חתימות, תרגומים, העתקים, תצהירים, אישור שאדם בחיים והסכם ממון שנערך לפני הנישואין. המשרד עורך גם מסמכים נוטריוניים לצורכי בנקאות, ביטוח ועסקאות.</p>
             </details>
             <details class="faq-item">
-                <summary>מהו אפוסטיל?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">מהו אפוסטיל?</span></summary>
                 <p>אפוסטיל הוא אישור המאפשר להשתמש במסמך רשמי במדינה אחרת החברה באמנת האג. הוא אינו ניתן בידי הנוטריון עצמו אלא בידי הרשות המוסמכת.</p>
             </details>
 
             <h3>מקרקעין</h3>
             <details class="faq-item">
-                <summary>מה כולל ליווי משפטי בעסקת מקרקעין?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">מה כולל ליווי משפטי בעסקת מקרקעין?</span></summary>
                 <p>בדיקת מסמכי הנכס והזכויות בו, בדיקת שעבודים ועיקולים, ניסוח ההסכם וניהול המשא ומתן, טיפול בדיווחים לרשויות וברישום הזכויות.</p>
             </details>
             <details class="faq-item">
-                <summary>מדוע רושמים הערת אזהרה?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">מדוע רושמים הערת אזהרה?</span></summary>
                 <p>ההערה מגינה על מי שקיבל התחייבות לעסקה בנכס, ומונעת רישום עסקה סותרת כל עוד היא בתוקף, למעט בהסכמתו או בצו בית משפט.</p>
             </details>
 
             <h3>צוואות וירושות</h3>
             <details class="faq-item">
-                <summary>מה קורה כשאדם נפטר בלי צוואה?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">מה קורה כשאדם נפטר בלי צוואה?</span></summary>
                 <p>הרכוש מחולק בין היורשים לפי הסדר הקבוע בחוק הירושה, וכדי לממש את הזכויות נדרש ככלל צו ירושה.</p>
             </details>
             <details class="faq-item">
-                <summary>מה ההבדל בין צו ירושה לצו קיום צוואה?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">מה ההבדל בין צו ירושה לצו קיום צוואה?</span></summary>
                 <p>צו ירושה קובע מי היורשים לפי החוק. צו קיום צוואה נותן תוקף לצוואה, ובלעדיו לא ניתן לתבוע זכויות על פיה.</p>
             </details>
             <details class="faq-item">
-                <summary>האם אפשר לשנות צוואה?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">האם אפשר לשנות צוואה?</span></summary>
                 <p>כן. אדם רשאי לשנות או לבטל את צוואתו, ובלבד שהוא כשיר לעשות זאת והשינוי נעשה בדרכים שהחוק מכיר בהן.</p>
             </details>
 
             <h3>ייפוי כוח מתמשך</h3>
             <details class="faq-item">
-                <summary>במה שונה ייפוי כוח מתמשך מאפוטרופסות?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">במה שונה ייפוי כוח מתמשך מאפוטרופסות?</span></summary>
                 <p>בייפוי כוח מתמשך האדם בוחר בעצמו, כשהוא כשיר, מי יפעל בשמו ובאילו עניינים. אפוטרופוס מתמנה בידי בית משפט לאחר שהצורך כבר התעורר.</p>
             </details>
             <details class="faq-item">
-                <summary>האם אפשר לבטל ייפוי כוח מתמשך?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">האם אפשר לבטל ייפוי כוח מתמשך?</span></summary>
                 <p>ככלל כן, כל עוד הממנה מסוגל להבין את משמעות הדבר, ובהתאם לתנאים הקבועים בחוק.</p>
             </details>
 
             <h3>דין פלילי</h3>
             <details class="faq-item">
-                <summary>מה כולל ליווי בתיק פלילי?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">מה כולל ליווי בתיק פלילי?</span></summary>
                 <p>ייעוץ בתקופת החקירה, ייצוג בהליכי מעצר, בחינת חומר הראיות, פניות ומשא ומתן מול התביעה, ייצוג בדיונים ובמידת הצורך בערעור.</p>
             </details>
 
             <h3>המשרד</h3>
             <details class="faq-item">
-                <summary>מתי אפשר להיפגש?</summary>
+                <summary><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="faq-question-text">מתי אפשר להיפגש?</span></summary>
                 <p>בימים א'-ו', בתיאום מראש, במשרד ברח' התיכון 7א' בנווה שאנן, חיפה.</p>
             </details>
         </div>
