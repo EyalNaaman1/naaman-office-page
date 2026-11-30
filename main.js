@@ -41,58 +41,15 @@
           }
       });
 
-      // Smooth scrolling + close mobile nav on click
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-          anchor.addEventListener('click', function (e) {
-              e.preventDefault();
-              const target = document.querySelector(this.getAttribute('href'));
-              if (target) {
-                  const offsetTop = target.offsetTop - 80;
-                  window.scrollTo({ top: offsetTop, behavior: 'smooth' });
-              }
-              mobileNav.classList.remove('open');
-              navToggle.setAttribute('aria-expanded', 'false');
-          });
-      });
-
-      // Intersection Observer for animations
-      const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-      const observer = new IntersectionObserver(function(entries) {
-          entries.forEach(entry => {
-              if (entry.isIntersecting) entry.target.classList.add('visible');
-          });
-      }, observerOptions);
-      document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => observer.observe(el));
-
-      // FAQ functionality
-      document.querySelectorAll('.faq-question').forEach((question) => {
-          question.addEventListener('click', function() {
-              const faqItem = this.parentElement;
-              const answer = faqItem.querySelector('.faq-answer');
-              const isActive = answer.classList.contains('active');
-
-              document.querySelectorAll('.faq-item').forEach((item) => {
-                  if (item !== faqItem) {
-                      const otherAnswer = item.querySelector('.faq-answer');
-                      const otherQuestion = item.querySelector('.faq-question');
-                      if (otherAnswer && otherQuestion) {
-                          otherAnswer.classList.remove('active');
-                          otherQuestion.classList.remove('active');
-                          otherQuestion.setAttribute('aria-expanded', 'false');
-                      }
-                  }
-              });
-
-              if (isActive) {
-                  answer.classList.remove('active');
-                  this.classList.remove('active');
-                  this.setAttribute('aria-expanded', 'false');
-              } else {
-                  answer.classList.add('active');
-                  this.classList.add('active');
-                  this.setAttribute('aria-expanded', 'true');
-              }
-          });
+      // Close mobile nav after choosing a link, or with Escape
+      function closeMobileNav() {
+          mobileNav.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.setAttribute('aria-label', 'פתח תפריט ניווט');
+      }
+      mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+      document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && mobileNav.classList.contains('open')) { closeMobileNav(); navToggle.focus(); }
       });
 
       // Active nav state on scroll
@@ -246,6 +203,7 @@ ${data.message}`;
       // Back to top button
       const backToTopBtn = document.getElementById('backToTopBtn');
       function updateBackToTop() {
+          document.body.classList.toggle('scrolled', window.scrollY > 300);
           if (window.scrollY > 300) {
               backToTopBtn.hidden = false;
               requestAnimationFrame(() => backToTopBtn.classList.add('show'));
@@ -270,28 +228,9 @@ ${data.message}`;
       }
       window.addEventListener('scroll', requestTick, { passive: true });
 
-      document.addEventListener('DOMContentLoaded', function() {
-          setTimeout(() => {
-              document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
-                  if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
-              });
-          }, 100);
-          updateActiveNav();
-          updateBackToTop();
-      });
+      updateActiveNav();
+      updateBackToTop();
 
-      // Keyboard navigation for FAQ (Escape closes open answers)
-      document.addEventListener('keydown', function(e) {
-          if (e.key === 'Escape') {
-              document.querySelectorAll('.faq-answer.active').forEach(answer => {
-                  answer.classList.remove('active');
-                  const question = answer.parentElement.querySelector('.faq-question');
-                  question.classList.remove('active');
-                  question.setAttribute('aria-expanded', 'false');
-              });
-          }
-      });
-      
       window.addEventListener('load', () => {
         const fixAllAccessibility = setInterval(() => {
             const heBtn = document.querySelector('[data-enable-lang="he_IL"]');
