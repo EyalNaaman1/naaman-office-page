@@ -667,7 +667,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .skip-link:focus { top: 12px; }
 :focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 3px; }
 .floating-nav :focus-visible, .hero :focus-visible, .process :focus-visible, .contact :focus-visible, footer :focus-visible { outline-color: var(--gold); }
-.nav-phone { display: none; color: var(--gold); font-weight: 700; text-decoration: none; white-space: nowrap; }
 
 /* gold that stays readable on light backgrounds */
 .services h2 .highlight, .faq h2 .highlight, .about-text h2 .highlight { color: var(--gold-dark); }
@@ -694,7 +693,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (min-width: 768px) and (max-width: 899px) { .nav-links { display: none; } .nav-toggle { display: flex; } }
 @media (min-width: 900px) { .mobile-nav.open { display: none; } .floating-nav-item { padding: 10px 12px; } }
 @media (min-width: 900px) and (max-width: 1099px) { .floating-nav-item .nav-icon { display: none; } }
-@media (min-width: 1100px) { .nav-phone { display: block; } }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .hero * { opacity: 1 !important; animation: none !important; }
@@ -849,5 +847,3 @@ html:has(.cookie-banner.show) body { padding-bottom: 240px; }
 .back-top:hover { background: var(--gold); color: var(--navy); }
 .info-title { padding-top: 100px; }
 
-.nav-phone { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; padding-block: 10px; }
-.nav-phone:hover { color: var(--white); }
